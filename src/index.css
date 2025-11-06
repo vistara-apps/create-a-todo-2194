@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+  }
+  
+  body {
+    font-family: 'Courier New', monospace;
+    background: linear-gradient(45deg, #1a1a2e, #16213e);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .pixel-border {
+    border: 2px solid;
+    border-image: url("data:image/svg+xml,%3csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='m0,0 l0,8 l8,0 l0,-8 z m8,8 l0,8 l8,0 l0,-8 z m8,8 l0,8 l8,0 l0,-8 z' fill='%23ffffff'/%3e%3c/svg%3e") 2;
+  }
+  
+  .pixel-button {
+    @apply bg-green-500 text-white font-bold py-2 px-4 border-2 border-green-600 transition-all duration-100;
+    box-shadow: 2px 2px 0px #22c55e;
+  }
+  
+  .pixel-button:hover {
+    @apply bg-green-400;
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px #22c55e;
+  }
+  
+  .pixel-button:active {
+    @apply bg-green-600;
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+  
+  .pixel-input {
+    @apply bg-gray-800 text-green-400 border-2 border-green-500 px-3 py-2 font-mono;
+    box-shadow: inset 2px 2px 0px rgba(0, 0, 0, 0.5);
+  }
+  
+  .pixel-input:focus {
+    @apply outline-none ring-2 ring-green-400;
+    animation: pixel-glow 1s ease-in-out infinite alternate;
+  }
+  
+  .todo-item {
+    @apply bg-gray-800 border-2 border-gray-600 p-3 mb-2 transition-all duration-200;
+    box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.5);
+  }
+  
+  .todo-item:hover {
+    @apply border-green-400;
+    transform: translateY(-1px);
+    box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.5);
+  }
+  
+  .todo-item.completed {
+    @apply bg-gray-700 border-gray-500 opacity-75;
+  }
+  
+  .delete-button {
+    @apply bg-red-500 text-white border-2 border-red-600 px-2 py-1 text-sm transition-all duration-100;
+    box-shadow: 1px 1px 0px #dc2626;
+  }
+  
+  .delete-button:hover {
+    @apply bg-red-400;
+    animation: pixel-shake 0.5s ease-in-out;
+  }
+}
